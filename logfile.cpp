@@ -57,6 +57,7 @@ void LogFile::read(const QString &fileName, TravelAnalyzer &analyzer) const
         const QString deviceId = fieldsInLine[1];
         bool speedValid = false;
         const double speed = fieldsInLine[2].toDouble(&speedValid);
+
         if (deviceId.isEmpty() || !speedValid) {
             throw std::runtime_error(
                 QStringLiteral("Ошибка в строке %1, файла %2")

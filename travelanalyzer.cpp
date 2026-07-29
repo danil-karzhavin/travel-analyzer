@@ -39,6 +39,8 @@ void TravelAnalyzer::analyze()
                 device.seen = true;
             }
 
+            if (!event.zeroSpeed) closeStopCandidate(device, realTime);
+
             device.lastTime = realTime;
             device.lastZeroSpeed = event.zeroSpeed;
         }
@@ -52,18 +54,24 @@ void TravelAnalyzer::analyze()
                         device.lastZeroSpeed
                             || interval >= MonitoringConstants::kMinStopSeconds);
 
-        if (device.stopStart != -1) {
-            const int duration = MonitoringConstants::kDaySeconds - device.stopStart;
-            if (duration >= MonitoringConstants::kMinStopSeconds) {
-                device.parkingSeconds += duration;
-            }
-        }
+        closeStopCandidate(device, MonitoringConstants::kDaySeconds);
     }
 }
 
 const QVector<TravelAnalyzer::Device> &TravelAnalyzer::devices() const
 {
     return m_devices;
+}
+
+void TravelAnalyzer::closeStopCandidate(Device &device, int end)
+{
+    if (device.stopStart == -1) return;
+
+    const int duration = end - device.stopStart;
+    if (duration >= MonitoringConstants::kMinStopSeconds) {
+        device.parkingSeconds += duration;
+    }
+    device.stopStart = -1;
 }
 
 void TravelAnalyzer::processInterval(Device &device, int begin, int end, bool stopCandidate)
@@ -76,11 +84,7 @@ void TravelAnalyzer::processInterval(Device &device, int begin, int end, bool st
         }
     }
 
-    else if (device.stopStart != -1) {
-        const int duration = begin - device.stopStart;
-        if (duration >= MonitoringConstants::kMinStopSeconds) {
-            device.parkingSeconds += duration;
-        }
-        device.stopStart = -1;
+    else {
+        closeStopCandidate(device, begin);
     }
 }

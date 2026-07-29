@@ -34,6 +34,7 @@ private:
         bool zeroSpeed;
     };
 
+    static void closeStopCandidate(Device &device, int end);
     static void processInterval(Device &device, int begin, int end, bool stopCandidate);
 
     QVector<QVector<Event>> m_buckets;
