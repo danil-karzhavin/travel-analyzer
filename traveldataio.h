@@ -4,7 +4,7 @@
 
 #include <QString>
 
-class LogFile
+class TravelDataIO
 {
 public:
     void read(const QString &fileName, TravelAnalyzer &analyzer) const;

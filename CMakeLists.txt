@@ -6,8 +6,8 @@ find_package(Qt6 6.5 REQUIRED COMPONENTS Core)
 qt_standard_project_setup()
 
 qt_add_executable(travel-analyzer
-    logfile.cpp
-    logfile.h
+    traveldataio.cpp
+    traveldataio.h
     main.cpp
     monitoringconstants.h
     travelanalyzer.cpp

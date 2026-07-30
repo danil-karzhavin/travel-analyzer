@@ -1,4 +1,4 @@
-#include "logfile.h"
+#include "traveldataio.h"
 #include "monitoringconstants.h"
 
 #include <QDateTime>
@@ -9,7 +9,7 @@
 
 #include <stdexcept>
 
-void LogFile::read(const QString &fileName, TravelAnalyzer &analyzer) const
+void TravelDataIO::read(const QString &fileName, TravelAnalyzer &analyzer) const
 {
     QFile file(fileName);
     if (!file.open(QIODevice::ReadOnly | QIODevice::Text)) {
@@ -71,7 +71,7 @@ void LogFile::read(const QString &fileName, TravelAnalyzer &analyzer) const
     }
 }
 
-void LogFile::write(const QString &fileName,
+void TravelDataIO::write(const QString &fileName,
                     const QVector<TravelAnalyzer::Device> &devices) const
 {
     QFile file(fileName);
